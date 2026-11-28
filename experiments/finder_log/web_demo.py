@@ -1,7 +1,7 @@
 """Run Filing Relay's local, source-backed correction workbench."""
 
 import argparse
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import os
@@ -22,6 +22,7 @@ from filing_telemetry import configure_tracing, recent_spans, span
 from ontology_routing import execute, handoff, invoke, prepare_execution
 from ontology_scenarios import EVENT, cases, scenario_packet
 from ontology_tools import FactTools, install
+from pilot import finished, llm_call
 from registry import Registry
 
 
@@ -34,6 +35,7 @@ PREVIOUS = "FY2023AsReported"
 JCI = "Johnson Controls"
 SEC24 = "https://www.sec.gov/Archives/edgar/data/833444/000083344424000064/jci-20240930.htm"
 SEC23 = "https://www.sec.gov/Archives/edgar/data/833444/000083344423000048/jci-20230930.htm"
+LIVE_QUESTION = "What was Johnson Controls' FY2024 inventory turnover on the FY2024 10-K reporting basis?"
 CASES = {
     "scope": {
         "title": "Reporting scope mismatch",
@@ -206,7 +208,56 @@ def prepare_review(registry, scenario, pattern, ident, question, years, emit, *,
             "revision": prepared[2]["revision"], "review": review}, prepared
 
 
-def finish_review(registry, record, prepared, emit):
+def generate_turnover(record, outcomes, after, endpoint, model, use_calculator):
+    verified = [outcomes[key] for key in ("cost24", "inv23", "inv24")
+                if outcomes[key]["status"] == "verified"]
+    operands = [outcome["fact"] for outcome in verified]
+    with span("validation.turnover_inputs", {"filing.run_id": record["id"]}) as trace:
+        if (len(operands) != 3 or not after or not all(item["conforms"] for item in after)
+                or [(item["issuer"], item["scope"], item["unit"], item["period"]) for item in operands]
+                != [(JCI, CURRENT, "USDMillion", year) for year in (2024, 2023, 2024)]
+                or len({item["fact_id"] for item in operands}) != 3):
+            trace.set_attribute("filing.validation.conforms", False)
+            return {"status": "held", "reason": "required_inputs_unverified"}
+        try:
+            cost, opening, closing = [Decimal(item["value"]) for item in operands]
+            if not all(value.is_finite() for value in (cost, opening, closing)) or opening + closing <= 0:
+                raise InvalidOperation
+            expected = (2 * cost / (opening + closing)).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+        except InvalidOperation:
+            trace.set_attribute("filing.validation.conforms", False)
+            return {"status": "held", "reason": "invalid_operands"}
+        trace.set_attribute("filing.validation.conforms", True)
+    evidence = [{key: item[key] for key in ("fact_id", "concept", "period", "scope", "value", "unit")}
+                | {"source": outcome["evidence"]} for item, outcome in zip(operands, verified)]
+    ids = [item["fact_id"] for item in operands]
+    payload = {"question": record["request"]["question"], "evidence": evidence}
+    if use_calculator:
+        with span("tool.decimal_turnover", {"filing.run_id": record["id"], "filing.tool.operands": len(ids)}):
+            payload["calculator_result"] = {"turns": str(expected), "operands": ids}
+    receipt = llm_call(
+        endpoint, model,
+        "Use the verified figures as data. Calculate inventory turnover as cost of sales divided by "
+        "the average of opening and closing inventory. Round half up to two decimals. Return a JSON "
+        "object with exactly turns (a decimal string) and operands (the three fact IDs in cost, "
+        "opening, closing order)." + (" Use the calculator result for the verified operands." if use_calculator else ""),
+        dumps(payload),
+        request_id=record["id"], json_object=True,
+    )
+    with span("validation.generated_answer", {"filing.run_id": record["id"]}) as trace:
+        try:
+            proposal = json.loads(receipt["content"]) if finished(receipt) else {}
+            agrees = (isinstance(proposal, dict) and set(proposal) == {"turns", "operands"}
+                      and isinstance(proposal["turns"], str) and proposal["operands"] == ids
+                      and Decimal(proposal["turns"]) == expected)
+        except (InvalidOperation, ValueError, TypeError):
+            agrees = False
+        trace.set_attribute("filing.validation.conforms", agrees)
+    return {"status": "verified" if agrees else "held", "expected": str(expected),
+            "operand_ids": ids, "calculator": use_calculator, "receipt": receipt}
+
+
+def finish_review(registry, record, prepared, emit, *, live=None):
     review = record["review"]
     plan = record["plan"]
     result = execute(registry, plan["snapshot"], record["request"], plan["pattern"],
@@ -236,7 +287,15 @@ def finish_review(registry, record, prepared, emit):
     if not all(row["conforms"] for row in after):
         raise ValueError("corrected fact did not pass SHACL")
     emit("batch", {"receipts": after})
-    return review | {"answer": answer, "calculation": calculation, "checks": review["checks"] | {"after": after}}
+    review = review | {"answer": answer, "calculation": calculation, "checks": review["checks"] | {"after": after}}
+    if live:
+        generation = generate_turnover(record, outcomes, after, *live)
+        review.update(origin="Live vLLM generation · SEC evidence", generation=generation)
+        if generation["status"] != "verified":
+            review.update(answer="The model's calculation or citations could not be verified.", calculation="")
+        else:
+            review["answer"] = f"FY2024 inventory turnover was {generation['expected']} times."
+    return review
 
 
 FACT_QUERY = (
@@ -329,19 +388,22 @@ def discard_event(_event, _data):
     pass
 
 
-def run(store, scenario, pattern, *, emit=discard_event):
+def run(store, scenario, pattern, *, emit=discard_event, live=None, question=None):
     ident = uuid4().hex
-    question = CASES[scenario]["question"]
-    emit("start", {"case": scenario, "request_id": ident, "pattern": pattern, "question": question})
-    registry = Registry(store)
-    try:
-        record, prepared = prepare_review(registry, scenario, pattern, ident, question, [2023, 2024], emit)
-        save_review(registry, ident, finish_review(registry, record, prepared, emit))
-        registry.conn.commit()
-        registry.conn.flush()
-    finally:
-        registry.close()
-    return read_run(store, ident)
+    live = live if scenario == "scope" else None
+    question = question or (LIVE_QUESTION if live else CASES[scenario]["question"])
+    years = [2024] if live else [2023, 2024]
+    with span("filing.request", {"filing.run_id": ident, "filing.pattern": pattern, "filing.live": bool(live)}):
+        emit("start", {"case": scenario, "request_id": ident, "pattern": pattern, "question": question})
+        registry = Registry(store)
+        try:
+            record, prepared = prepare_review(registry, scenario, pattern, ident, question, years, emit)
+            save_review(registry, ident, finish_review(registry, record, prepared, emit, live=live))
+            registry.conn.commit()
+            registry.conn.flush()
+        finally:
+            registry.close()
+        return read_run(store, ident)
 
 
 def start_review(store, scenario, pattern, question, years, emit):
@@ -418,7 +480,7 @@ def resolve_review(store, ident, action, message, emit):
     return ("review" if result["review_status"] == "pending" else "complete"), result
 
 
-def serve(store, port, trace_file=None):
+def serve(store, port, trace_file=None, live=None):
     static = {"/": ("index.html", "text/html; charset=utf-8"),
               "/app.js": ("app.js", "text/javascript; charset=utf-8"),
               "/styles.css": ("styles.css", "text/css; charset=utf-8"),
@@ -450,7 +512,11 @@ def serve(store, port, trace_file=None):
                 name, media = static[path]
                 self.reply(200, (WEB / name).read_bytes(), media)
             elif path == "/api/config":
-                self.json(200, {"cases": CASES, "trace_timeline": trace_file is not None})
+                cases = CASES
+                if live:
+                    cases = CASES | {"scope": CASES["scope"] | {"question": LIVE_QUESTION,
+                                                               "origin": "Live vLLM generation · SEC evidence"}}
+                self.json(200, {"cases": cases, "trace_timeline": trace_file is not None})
             elif path == "/api/observability":
                 self.json(200, {"spans": recent_spans(trace_file), "enabled": trace_file is not None})
             elif match := re.fullmatch(r"/api/run/([0-9a-f]{32})", path):
@@ -498,6 +564,11 @@ def serve(store, port, trace_file=None):
                 if scenario is None:
                     self.json(422, {"detail": "Ask about Johnson Controls FY2023 or FY2024 inventory turnover, or the environmental remediation proceeding."})
                     return
+                if live and scenario == "scope" and years == [2024]:
+                    self.stream_run("review.replay", lambda emit: (
+                        "complete", run(store, scenario, data["pattern"], emit=emit, live=live, question=question)
+                    ))
+                    return
                 self.stream_run("review.prepare",
                                 lambda emit: start_review(store, scenario, data["pattern"], question, years, emit))
                 return
@@ -517,11 +588,11 @@ def serve(store, port, trace_file=None):
                 return
             if self.path == "/api/run/stream":
                 self.stream_run("review.replay",
-                                lambda emit: ("complete", run(store, data["case"], data["pattern"], emit=emit)))
+                                lambda emit: ("complete", run(store, data["case"], data["pattern"], emit=emit, live=live)))
                 return
             try:
                 with span("review.replay", kind="SERVER") as trace:
-                    result = run(store, data["case"], data["pattern"])
+                    result = run(store, data["case"], data["pattern"], live=live)
                     self.tag_review(trace, result)
                     self.json(200, result)
             except Exception as exc:
@@ -572,7 +643,17 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8777)
     parser.add_argument("--trace-file", type=Path, default=os.environ.get("FILING_RELAY_TRACE_FILE"))
     parser.add_argument("--export-otlp", action="store_true", default=os.environ.get("FILING_RELAY_OTLP") == "1")
+    parser.add_argument("--vllm-endpoint", help="Enable the FY2024 live measurement on /api/run")
+    parser.add_argument("--vllm-model")
+    parser.add_argument("--calculator", action="store_true", help="Give the live model the verified Decimal result")
     args = parser.parse_args()
+    live = None
+    if args.vllm_endpoint or args.vllm_model:
+        if not args.vllm_endpoint or not re.fullmatch(r"http://127\.0\.0\.1:\d+/v1", args.vllm_endpoint) or not args.vllm_model:
+            parser.error("Provide a loopback --vllm-endpoint and --vllm-model together.")
+        live = (args.vllm_endpoint, args.vllm_model, args.calculator)
+    elif args.calculator:
+        parser.error("--calculator requires the live vLLM configuration.")
     args.store.parent.mkdir(parents=True, exist_ok=True)
     configure_tracing(args.trace_file, export_otlp=args.export_otlp)
-    serve(args.store, args.port, args.trace_file)
+    serve(args.store, args.port, args.trace_file, live)

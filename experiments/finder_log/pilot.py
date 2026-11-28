@@ -62,7 +62,7 @@ def sources(case):
     return "\n\n".join(f"[{key}]\n{text}" for key, text in case["passages"].items())
 
 
-def llm_call(endpoint, model, system, prompt):
+def llm_call(endpoint, model, system, prompt, *, request_id=None, json_object=False):
     request = {
         "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
@@ -70,19 +70,27 @@ def llm_call(endpoint, model, system, prompt):
         "max_tokens": 512,
         "chat_template_kwargs": {"enable_thinking": False},
     }
+    if json_object:
+        request["response_format"] = {"type": "json_object"}
     receipt = {"request_hash": digest(request), "request": request}
     started = perf_counter()
     with span("gen_ai.chat", {"gen_ai.operation.name": "chat", "gen_ai.provider.name": "vllm",
                               "gen_ai.request.model": model, "gen_ai.request.max_tokens": 512}, kind="CLIENT") as trace:
         try:
+            headers = {"Content-Type": "application/json"}
+            if request_id:
+                headers["X-Request-Id"] = request_id
+                trace.set_attribute("filing.run_id", request_id)
             wire = Request(endpoint + "/chat/completions", data=dumps(request).encode(),
-                           headers=trace_headers({"Content-Type": "application/json"}))
+                           headers=trace_headers(headers))
             with urlopen(wire, timeout=60) as response:
                 body = json.load(response)
                 code = getattr(response, "status", None)
                 if isinstance(code, int):
                     trace.set_attribute("http.response.status_code", code)
             receipt["response"] = body
+            if isinstance(body.get("id"), str):
+                trace.set_attribute("gen_ai.response.id", body["id"])
             choice = body["choices"][0]
             receipt["content"] = choice["message"]["content"]
             receipt["finish_reason"] = choice["finish_reason"]

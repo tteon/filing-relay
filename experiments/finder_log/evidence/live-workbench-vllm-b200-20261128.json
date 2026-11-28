@@ -1,0 +1,130 @@
+{
+  "dataset_scope": "one Johnson Controls FY2024 question using two tables of the same SEC 10-K",
+  "conditions": {
+    "frontend": "vLLM Python HTTP",
+    "vllm_version": "0.29.0",
+    "model": "Qwen3-14B",
+    "gpu_count": 1,
+    "gpu": "B200",
+    "tunnel": true,
+    "workbench_host": "Mac",
+    "concurrency": 1,
+    "prefix_caching": false,
+    "eager": true,
+    "max_output_tokens": 512,
+    "timed_repeats_per_arm": 9,
+    "warmup_per_arm": 1,
+    "windows": 3
+  },
+  "comparisons": {
+    "model_arithmetic": {
+      "star": {
+        "requests": 9,
+        "verified": 0,
+        "traced": 9,
+        "p50_ms": 1930.001041968353,
+        "p95_ms": 1957.445792038925,
+        "verified_per_second": 0.0,
+        "usage": {
+          "completion_tokens": 204,
+          "completion_tokens_details": null,
+          "prompt_tokens": 935,
+          "prompt_tokens_details": null,
+          "total_tokens": 1139
+        },
+        "tool_calls": 8,
+        "handoffs": 4,
+        "model_turns": [
+          "8.05"
+        ],
+        "vllm_median_ms": {
+          "time_in_model_prefill": 22.98760414123535,
+          "time_in_model_decode": 1759.7596906125546,
+          "time_to_first_token": 25.278568267822266
+        },
+        "stored_runs_reopened": 9
+      },
+      "ontology": {
+        "requests": 9,
+        "verified": 0,
+        "traced": 9,
+        "p50_ms": 1926.837999955751,
+        "p95_ms": 1952.5454589165747,
+        "verified_per_second": 0.0,
+        "usage": {
+          "completion_tokens": 204,
+          "completion_tokens_details": null,
+          "prompt_tokens": 935,
+          "prompt_tokens_details": null,
+          "total_tokens": 1139
+        },
+        "tool_calls": 8,
+        "handoffs": 4,
+        "model_turns": [
+          "8.05"
+        ],
+        "vllm_median_ms": {
+          "time_in_model_prefill": 23.00271764397621,
+          "time_in_model_decode": 1763.534288853407,
+          "time_to_first_token": 25.312185287475586
+        },
+        "stored_runs_reopened": 9
+      }
+    },
+    "with_calculator": {
+      "star": {
+        "requests": 9,
+        "verified": 9,
+        "traced": 9,
+        "p50_ms": 1947.7499580243602,
+        "p95_ms": 1987.9649999784306,
+        "verified_per_second": 0.5126114350054929,
+        "usage": {
+          "completion_tokens": 204,
+          "completion_tokens_details": null,
+          "prompt_tokens": 1134,
+          "prompt_tokens_details": null,
+          "total_tokens": 1338
+        },
+        "tool_calls": 8,
+        "handoffs": 4,
+        "model_turns": [
+          "8.16"
+        ],
+        "vllm_median_ms": {
+          "time_in_model_prefill": 26.395846158266068,
+          "time_in_model_decode": 1776.509191840887,
+          "time_to_first_token": 29.003620147705078
+        },
+        "stored_runs_reopened": 9
+      },
+      "ontology": {
+        "requests": 9,
+        "verified": 9,
+        "traced": 9,
+        "p50_ms": 1942.0464159920812,
+        "p95_ms": 1983.848833013326,
+        "verified_per_second": 0.5138191029798551,
+        "usage": {
+          "completion_tokens": 204,
+          "completion_tokens_details": null,
+          "prompt_tokens": 1134,
+          "prompt_tokens_details": null,
+          "total_tokens": 1338
+        },
+        "tool_calls": 8,
+        "handoffs": 4,
+        "model_turns": [
+          "8.16"
+        ],
+        "vllm_median_ms": {
+          "time_in_model_prefill": 26.464469730854034,
+          "time_in_model_decode": 1779.1039049625397,
+          "time_to_first_token": 29.052734375
+        },
+        "stored_runs_reopened": 9
+      }
+    }
+  },
+  "original_10k": "https://www.sec.gov/Archives/edgar/data/833444/000083344424000064/jci-20240930.htm"
+}

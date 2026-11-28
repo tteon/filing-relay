@@ -94,9 +94,11 @@ function showFact(id) {
 
 function chat(run) {
   const pending = run?.review_status === "pending";
-  const held = run?.review_status === "hold";
+  const heldByReviewer = run?.review_status === "hold";
+  const held = heldByReviewer || run?.generation?.status === "held";
   const status = pending ? pill("Review required", "negative") :
-    (run?.answer ? pill(held ? "Held by reviewer" : "Verification result", held ? "negative" : "positive") : null);
+    (run?.answer ? pill(heldByReviewer ? "Held by reviewer" : (held ? "Model output held" : "Verification result"),
+      held ? "negative" : "positive") : null);
   const {box, body} = pane("chat", "Chat", status);
   body.classList.add("stack");
   if (run) body.append(message("You", run.question, "user"));

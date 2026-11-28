@@ -38,6 +38,11 @@ def digest(value):
     return sha(dumps(value).encode("utf-8"))
 
 
+def locator(rows):
+    return {f"p{i}:{j}": line for i, passage in enumerate(rows)
+            for j, line in enumerate(passage.splitlines()) if line.strip()}
+
+
 def packages():
     shapes = (HERE / "shapes.ttl").read_text()
     domains = json.loads((HERE / "domains.json").read_text())

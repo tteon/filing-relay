@@ -91,6 +91,24 @@ RETURN event.binding AS proceeding_id, amount.value AS amount,
 
 The traversal and routing figures measure graph and scheduling work. The eight-case financial comparison uses its own source and quality criteria.
 
+### Optional live vLLM workbench
+
+Start an OpenAI-compatible vLLM server on loopback. In the demo environment, install the pinned tracing extras once to enable the trace file.
+
+```sh
+experiments/finder_log/.venv/bin/python -m pip install -r experiments/finder_log/requirements-observability.txt
+./run-demo.sh --web --vllm-endpoint http://127.0.0.1:8000/v1 \
+  --vllm-model YOUR_SERVED_MODEL --calculator --trace-file workbench-spans.jsonl
+```
+
+Select the Johnson Controls example. Relate resolves the cost and inventory rows from the FY2024 10-K. The workbench validates the operands, passes the Decimal result to the model, and checks the generated number and ordered fact IDs before rendering it. The model response and evidence remain linked to that request. The default offline demos still work without any model.
+
+In a single-question B200 run, the model returned **8.05** with all three correct operand IDs when it performed the arithmetic. Both routing arms held all nine answers. With the calculator result, each arm verified **9/9** answers at **8.16**. Median end-to-end latency was **1,948 ms** for fixed star and **1,942 ms** for ontology routing. Each served about **0.51 verified answers/s** at concurrency one. The 36 timed requests matched the app, Relate receipt, and vLLM server span by request and trace ID. The timings include a Mac-to-B200 tunnel and cover one issuer and one question. [B200 measurements](experiments/finder_log/evidence/live-workbench-vllm-b200-20261128.json)
+
+### FinDER source review
+
+The formal source-essential evaluation remains open. The original and replacement queues currently have five single-source and six multi-source items with prior internal source review. The cohort gate requires 24 of each, original filing anchors and replayable calculations where applicable. The [blinded review helper](experiments/finder_log/primary_blind_review.py) prepares source-only packets, checks matched trial settings and removes arm labels for judging. The main endpoint requires a correct answer and approved original citations for every required claim.
+
 ### Systems appendix
 
 The [vLLM Rust frontend patch](experiments/finder_log/vllm_fd/README.md) receives a sealed request-body descriptor on Linux. In a separate 768-request transport × prefix-cache experiment, FD ingress reduced median caller CPU from 166.6 to 87.1 µs with isolated prefix caching. The measured wall-time differences under matched cache conditions stayed within 0.08 ms. [Transport results](experiments/finder_log/evidence/finder-fd-apc-factorial-b200-20261126.json)
