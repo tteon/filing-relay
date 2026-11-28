@@ -1,0 +1,10 @@
+{
+  "Accounting": ["AccountingPolicy", "Recognition", "Measurement", "Estimate", "Distinguish policies and estimates from reported outcomes. Preserve the accounting basis and any exceptions."],
+  "Company overview": ["Company", "BusinessSegment", "Product", "Geography", "Distinguish consolidated company statements from segment, geography and product disclosures."],
+  "Financials": ["FinancialMetric", "ReportingPeriod", "CurrencyUnit", "Segment", "Bind each value to entity, reporting period, unit/scale and segment. Distinguish flows over a period from balances at a date."],
+  "Footnotes": ["DisclosureNote", "LineItem", "Reconciliation", "Adjustment", "Preserve note scope, the linked line item, reconciliation basis and any gross/net distinctions."],
+  "Governance": ["Board", "Committee", "Executive", "Responsibility", "Preserve the actor, role and effective date. Distinguish a committee remit from a specific action."],
+  "Legal": ["LegalProceeding", "Jurisdiction", "Allegation", "Disposition", "Distinguish allegations, ongoing cases, reserves and decided outcomes. Preserve relevant dates and parties."],
+  "Risk": ["RiskFactor", "Exposure", "Mitigation", "Uncertainty", "Distinguish possible future events and stated exposure from realized effects. Preserve conditional language."],
+  "Shareholder return": ["Dividend", "Repurchase", "Authorization", "ShareClass", "Distinguish authorized and executed repurchases, declared and paid dividends, and totals and per-share amounts."]
+}

@@ -1,0 +1,24 @@
+@prefix f: <urn:filing-relay:finance:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+f:FinancialValue a owl:Class .
+f:ServiceRevenue a f:Metric ; f:rowLabel "Services" ;
+    f:xbrlConcept "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax" ;
+    f:xbrlMember "us-gaap:ServiceMember" ;
+    f:definition "Revenue from services, in the Revenue section." .
+f:ProductRevenue a f:Metric ; f:rowLabel "Product sales" ;
+    f:xbrlConcept "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax" ;
+    f:xbrlMember "us-gaap:ProductMember" ;
+    f:definition "Revenue from sales of products, in the Revenue section." .
+f:USDMillion a f:Unit ; f:definition "Millions of US dollars" ;
+    f:xbrlMeasure "iso4217:USD" ; f:xbrlScale 6 .
+f:Reported a f:Modality ; f:definition "Historical value stated in the filing" .
+f:Consolidated a f:Scope ; f:definition "Consolidated issuer, not a segment or subsidiary" .
+
+f:Operations a f:SourceProfile ;
+    f:xbrlAxis "srt:ProductOrServiceAxis" ;
+    f:title "Consolidated Statements of Operations" ;
+    f:periodLabel "Year Ended December 31" ;
+    f:unitLabel "Millions of dollars and shares except per share data" ;
+    f:sectionLabel "Revenue:" ;
+    f:unit f:USDMillion ; f:scope f:Consolidated ; f:modality f:Reported .

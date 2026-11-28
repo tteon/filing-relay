@@ -1,0 +1,11 @@
+@prefix f: <urn:filing-relay:workbench:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:CandidateShape a sh:NodeShape ;
+  sh:targetClass f:Candidate ;
+  sh:property [ sh:path f:requiredContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path f:context ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+    sh:equals f:requiredContext ; sh:message "The fact context must equal the task context." ] ;
+  sh:property [ sh:path f:amount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+  sh:property [ sh:path f:factId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .

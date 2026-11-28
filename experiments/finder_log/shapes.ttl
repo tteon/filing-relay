@@ -1,0 +1,25 @@
+@prefix f: <urn:finder-log:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:ContextShape a sh:NodeShape ;
+  sh:targetClass f:Context ;
+  sh:property [ sh:path f:category ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+  sh:property [ sh:path f:revision ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:packageHash ; sh:datatype xsd:string ; sh:pattern "^[0-9a-f]{64}$" ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+f:DraftShape a sh:NodeShape ;
+  sh:targetClass f:Draft ;
+  sh:property [ sh:path f:status ; sh:in ("supported" "insufficient") ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:xone (
+    [ sh:property [ sh:path f:status ; sh:hasValue "supported" ] ;
+      sh:property [ sh:path f:claim ; sh:minCount 1 ; sh:maxCount 4 ; sh:class f:Claim ] ]
+    [ sh:property [ sh:path f:status ; sh:hasValue "insufficient" ] ;
+      sh:property [ sh:path f:claim ; sh:maxCount 0 ] ]
+  ) .
+
+f:ClaimShape a sh:NodeShape ;
+  sh:targetClass f:Claim ;
+  sh:property [ sh:path f:statement ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+  sh:property [ sh:path f:passage ; sh:nodeKind sh:IRI ; sh:class f:Passage ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:quote ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] .

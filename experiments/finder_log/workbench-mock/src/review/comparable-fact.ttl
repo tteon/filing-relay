@@ -1,0 +1,22 @@
+@prefix fr: <urn:filing-relay:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+fr:ComparableFactShape a sh:NodeShape ;
+  sh:targetClass fr:DerivedFinancialFact ;
+  sh:property [
+    sh:path fr:requestedScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI
+  ] ;
+  sh:property [
+    sh:path fr:hasInput ; sh:minCount 2 ; sh:node fr:ScopedInputShape
+  ] ;
+  sh:property [
+    sh:path ( fr:hasInput fr:reportingScope ) ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:equals fr:requestedScope ;
+    sh:message "Inputs of a calculated financial value must share the requested reporting scope."
+  ] .
+
+fr:ScopedInputShape a sh:NodeShape ;
+  sh:property [
+    sh:path fr:reportingScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI
+  ] .

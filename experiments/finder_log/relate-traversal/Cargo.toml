@@ -1,0 +1,10 @@
+[workspace]
+
+[package]
+name = "agent-traversal-bench"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+relate = { path = "../relate/relate", default-features = false, features = ["research"] }
+serde_json = "1"

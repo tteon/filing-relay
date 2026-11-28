@@ -1,0 +1,746 @@
+{
+    "glm": {
+        "model": "glm",
+        "summary": {
+            "exits": {
+                "ar": 0,
+                "ngram": 1
+            },
+            "observations": {
+                "ar/object/extract": {
+                    "acceptance": null,
+                    "accepted_tokens": 0,
+                    "anchored": 217,
+                    "cell_s": [
+                        48.13489,
+                        46.92781,
+                        46.88108
+                    ],
+                    "decode_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "decode_sum_s": 1945.8544898740947,
+                    "draft_tokens": 0,
+                    "failed_candidates": 86,
+                    "median_anchored_requests_per_s": 0.3196399128191949,
+                    "median_shape_valid_requests_per_s": 0.3196399128191949,
+                    "p50_call_s": 42.70699927769601,
+                    "p50_isl": 729.0,
+                    "p50_osl": 512.0,
+                    "p50_visible": 414.0,
+                    "prefill_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "prefill_sum_s": 36.48841901123524,
+                    "quantities": 51,
+                    "repeats": 3,
+                    "requests": 48,
+                    "shacl_valid": 45,
+                    "shape_valid": 45,
+                    "transport_errors": 0,
+                    "with_anchors": 45
+                },
+                "ar/object/repair": {
+                    "acceptance": null,
+                    "accepted_tokens": 0,
+                    "anchored": 202,
+                    "cell_s": [
+                        51.76144,
+                        50.77709,
+                        50.69845
+                    ],
+                    "decode_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "decode_sum_s": 1879.708429865539,
+                    "draft_tokens": 0,
+                    "failed_candidates": 95,
+                    "median_anchored_requests_per_s": 0.29586700495775925,
+                    "median_shape_valid_requests_per_s": 0.3151027515161519,
+                    "p50_call_s": 41.473976502195,
+                    "p50_isl": 885.0,
+                    "p50_osl": 502.5,
+                    "p50_visible": 404.5,
+                    "prefill_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "prefill_sum_s": 38.53071401268244,
+                    "quantities": 45,
+                    "repeats": 3,
+                    "requests": 48,
+                    "shacl_valid": 48,
+                    "shape_valid": 48,
+                    "transport_errors": 0,
+                    "with_anchors": 46
+                },
+                "ar/object_compact/extract": {
+                    "acceptance": null,
+                    "accepted_tokens": 0,
+                    "anchored": 262,
+                    "cell_s": [
+                        37.99219,
+                        37.99749,
+                        37.89003
+                    ],
+                    "decode_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "decode_sum_s": 1441.321708470583,
+                    "draft_tokens": 0,
+                    "failed_candidates": 52,
+                    "median_anchored_requests_per_s": 0.4211392278147627,
+                    "median_shape_valid_requests_per_s": 0.4211392278147627,
+                    "p50_call_s": 30.279153618961573,
+                    "p50_isl": 729.0,
+                    "p50_osl": 360.0,
+                    "p50_visible": 262.0,
+                    "prefill_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "prefill_sum_s": 36.40656463056803,
+                    "quantities": 57,
+                    "repeats": 3,
+                    "requests": 48,
+                    "shacl_valid": 48,
+                    "shape_valid": 48,
+                    "transport_errors": 0,
+                    "with_anchors": 48
+                },
+                "ar/object_compact/repair": {
+                    "acceptance": null,
+                    "accepted_tokens": 0,
+                    "anchored": 208,
+                    "cell_s": [
+                        34.50259,
+                        34.49109,
+                        34.52828
+                    ],
+                    "decode_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "decode_sum_s": 1282.4948414228857,
+                    "draft_tokens": 0,
+                    "failed_candidates": 84,
+                    "median_anchored_requests_per_s": 0.4348948662794905,
+                    "median_shape_valid_requests_per_s": 0.46373331424866726,
+                    "p50_call_s": 28.393280601128936,
+                    "p50_isl": 885.0,
+                    "p50_osl": 340.0,
+                    "p50_visible": 242.0,
+                    "prefill_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "prefill_sum_s": 38.54752854630351,
+                    "quantities": 48,
+                    "repeats": 3,
+                    "requests": 48,
+                    "shacl_valid": 48,
+                    "shape_valid": 48,
+                    "transport_errors": 0,
+                    "with_anchors": 46
+                }
+            },
+            "status": "partial",
+            "warmup_calls": 5
+        },
+        "independent_ledgers": {
+            "attempts": 197,
+            "token_ledgers": 196,
+            "valid_engine_windows": 16,
+            "transport_errors": 1
+        },
+        "graph_cells": 17,
+        "graph_calls": 197,
+        "comparisons": {
+            "ar_format/extract": {
+                "pairs": 48,
+                "left_anchored": 45,
+                "right_anchored": 48,
+                "lost_any_anchor": 0,
+                "gained_any_anchor": 3,
+                "identical_anchor_sets": 0,
+                "shared_anchors": 107,
+                "left_anchors": 214,
+                "right_anchors": 256,
+                "equal_osl": 0,
+                "window_speed_ratios": [
+                    1.266968,
+                    1.235024,
+                    1.237293
+                ]
+            },
+            "ar_format/repair": {
+                "pairs": 48,
+                "left_anchored": 46,
+                "right_anchored": 46,
+                "lost_any_anchor": 1,
+                "gained_any_anchor": 1,
+                "identical_anchor_sets": 1,
+                "shared_anchors": 107,
+                "left_anchors": 196,
+                "right_anchors": 205,
+                "equal_osl": 0,
+                "window_speed_ratios": [
+                    1.500219,
+                    1.47218,
+                    1.468317
+                ]
+            }
+        },
+        "actual_token_work": {
+            "ar/object/extract": {
+                "isl": 47898,
+                "osl": 23781,
+                "visible": 19077
+            },
+            "ar/object/repair": {
+                "isl": 53310,
+                "osl": 23162,
+                "visible": 18458
+            },
+            "ar/object_compact/extract": {
+                "isl": 47898,
+                "osl": 17755,
+                "visible": 13051
+            },
+            "ar/object_compact/repair": {
+                "isl": 53310,
+                "osl": 15954,
+                "visible": 11250
+            }
+        },
+        "counterpart_outputs": {},
+        "supervisor_exit": "1"
+    },
+    "qwen": {
+        "model": "qwen",
+        "summary": {
+            "exits": {
+                "ar": 0,
+                "ngram": 0
+            },
+            "observations": {
+                "ar/object/extract": {
+                    "acceptance": null,
+                    "accepted_tokens": 0,
+                    "anchored": 243,
+                    "cell_s": [
+                        19.19866,
+                        19.14162,
+                        19.15967
+                    ],
+                    "decode_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "decode_sum_s": 426.9945207759738,
+                    "draft_tokens": 0,
+                    "failed_candidates": 27,
+                    "median_anchored_requests_per_s": 0.7828945895762779,
+                    "median_shape_valid_requests_per_s": 0.7828945895762779,
+                    "p50_call_s": 8.42775603942573,
+                    "p50_isl": 751.0,
+                    "p50_osl": 449.5,
+                    "p50_visible": 350.5,
+                    "prefill_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "prefill_sum_s": 38.21436220034957,
+                    "quantities": 42,
+                    "repeats": 3,
+                    "requests": 48,
+                    "shacl_valid": 45,
+                    "shape_valid": 45,
+                    "transport_errors": 0,
+                    "with_anchors": 45
+                },
+                "ar/object/repair": {
+                    "acceptance": null,
+                    "accepted_tokens": 0,
+                    "anchored": 87,
+                    "cell_s": [
+                        8.36991,
+                        8.35419,
+                        8.3683
+                    ],
+                    "decode_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "decode_sum_s": 224.94382501021028,
+                    "draft_tokens": 0,
+                    "failed_candidates": 105,
+                    "median_anchored_requests_per_s": 1.1949858710405445,
+                    "median_shape_valid_requests_per_s": 1.9119773936648714,
+                    "p50_call_s": 5.488872706890106,
+                    "p50_isl": 911.0,
+                    "p50_osl": 271.5,
+                    "p50_visible": 172.5,
+                    "prefill_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "prefill_sum_s": 38.36899172887206,
+                    "quantities": 30,
+                    "repeats": 3,
+                    "requests": 48,
+                    "shacl_valid": 48,
+                    "shape_valid": 48,
+                    "transport_errors": 0,
+                    "with_anchors": 30
+                },
+                "ar/object_compact/extract": {
+                    "acceptance": null,
+                    "accepted_tokens": 0,
+                    "anchored": 189,
+                    "cell_s": [
+                        14.89675,
+                        14.89519,
+                        14.88474
+                    ],
+                    "decode_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "decode_sum_s": 333.7926748879254,
+                    "draft_tokens": 0,
+                    "failed_candidates": 57,
+                    "median_anchored_requests_per_s": 0.8056293182079021,
+                    "median_shape_valid_requests_per_s": 1.0741724242772028,
+                    "p50_call_s": 8.212897103279829,
+                    "p50_isl": 751.0,
+                    "p50_osl": 450.0,
+                    "p50_visible": 351.0,
+                    "prefill_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "prefill_sum_s": 38.15709761157632,
+                    "quantities": 36,
+                    "repeats": 3,
+                    "requests": 48,
+                    "shacl_valid": 48,
+                    "shape_valid": 48,
+                    "transport_errors": 0,
+                    "with_anchors": 36
+                },
+                "ar/object_compact/repair": {
+                    "acceptance": null,
+                    "accepted_tokens": 0,
+                    "anchored": 80,
+                    "cell_s": [
+                        9.50871,
+                        7.88193,
+                        9.51974
+                    ],
+                    "decode_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "decode_sum_s": 215.92476827278733,
+                    "draft_tokens": 0,
+                    "failed_candidates": 96,
+                    "median_anchored_requests_per_s": 1.0516668974869854,
+                    "median_shape_valid_requests_per_s": 1.6826670359791764,
+                    "p50_call_s": 5.261535568162799,
+                    "p50_isl": 911.0,
+                    "p50_osl": 259.0,
+                    "p50_visible": 160.0,
+                    "prefill_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "prefill_sum_s": 38.41081574186683,
+                    "quantities": 18,
+                    "repeats": 3,
+                    "requests": 48,
+                    "shacl_valid": 48,
+                    "shape_valid": 48,
+                    "transport_errors": 0,
+                    "with_anchors": 29
+                },
+                "ngram/object/extract": {
+                    "acceptance": 0.7029105715578344,
+                    "accepted_tokens": 13983.0,
+                    "anchored": 241,
+                    "cell_s": [
+                        11.38115,
+                        11.38881,
+                        10.22351
+                    ],
+                    "decode_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "decode_sum_s": 351.13696321472526,
+                    "draft_tokens": 19893.0,
+                    "failed_candidates": 43,
+                    "median_anchored_requests_per_s": 1.317969156851789,
+                    "median_shape_valid_requests_per_s": 1.317969156851789,
+                    "p50_call_s": 8.030429303646088,
+                    "p50_isl": 751.0,
+                    "p50_osl": 546.0,
+                    "p50_visible": 447.0,
+                    "prefill_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "prefill_sum_s": 38.323361583054066,
+                    "quantities": 40,
+                    "repeats": 3,
+                    "requests": 48,
+                    "shacl_valid": 45,
+                    "shape_valid": 45,
+                    "transport_errors": 0,
+                    "with_anchors": 45
+                },
+                "ngram/object/repair": {
+                    "acceptance": 0.6339434276206323,
+                    "accepted_tokens": 4953.0,
+                    "anchored": 69,
+                    "cell_s": [
+                        5.72284,
+                        5.70919,
+                        6.54618
+                    ],
+                    "decode_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "decode_sum_s": 178.323050044477,
+                    "draft_tokens": 7813.0,
+                    "failed_candidates": 101,
+                    "median_anchored_requests_per_s": 1.5276076153391414,
+                    "median_shape_valid_requests_per_s": 2.795816674687597,
+                    "p50_call_s": 4.567015087231994,
+                    "p50_isl": 911.0,
+                    "p50_osl": 245.0,
+                    "p50_visible": 146.0,
+                    "prefill_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "prefill_sum_s": 31.008136469870806,
+                    "quantities": 23,
+                    "repeats": 3,
+                    "requests": 48,
+                    "shacl_valid": 48,
+                    "shape_valid": 48,
+                    "transport_errors": 0,
+                    "with_anchors": 27
+                },
+                "ngram/object_compact/extract": {
+                    "acceptance": 0.6539345842913298,
+                    "accepted_tokens": 8817.0,
+                    "anchored": 156,
+                    "cell_s": [
+                        8.32091,
+                        9.1523,
+                        8.93521
+                    ],
+                    "decode_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "decode_sum_s": 259.9411082267761,
+                    "draft_tokens": 13483.0,
+                    "failed_candidates": 78,
+                    "median_anchored_requests_per_s": 1.3430012717152546,
+                    "median_shape_valid_requests_per_s": 1.790668362287006,
+                    "p50_call_s": 6.731576848775148,
+                    "p50_isl": 751.0,
+                    "p50_osl": 450.0,
+                    "p50_visible": 351.0,
+                    "prefill_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "prefill_sum_s": 38.19852093979716,
+                    "quantities": 25,
+                    "repeats": 3,
+                    "requests": 48,
+                    "shacl_valid": 48,
+                    "shape_valid": 48,
+                    "transport_errors": 0,
+                    "with_anchors": 36
+                },
+                "ngram/object_compact/repair": {
+                    "acceptance": 0.6340370326689468,
+                    "accepted_tokens": 5376.0,
+                    "anchored": 78,
+                    "cell_s": [
+                        5.97167,
+                        6.25895,
+                        6.36788
+                    ],
+                    "decode_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "decode_sum_s": 183.39750316739082,
+                    "draft_tokens": 8479.0,
+                    "failed_candidates": 103,
+                    "median_anchored_requests_per_s": 1.5071151094020705,
+                    "median_shape_valid_requests_per_s": 2.556339462574371,
+                    "p50_call_s": 4.794726122170687,
+                    "p50_isl": 911.0,
+                    "p50_osl": 273.0,
+                    "p50_visible": 174.0,
+                    "prefill_counts": [
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "prefill_sum_s": 38.35602204874158,
+                    "quantities": 18,
+                    "repeats": 3,
+                    "requests": 48,
+                    "shacl_valid": 48,
+                    "shape_valid": 48,
+                    "transport_errors": 0,
+                    "with_anchors": 27
+                }
+            },
+            "status": "complete",
+            "warmup_calls": 8
+        },
+        "independent_ledgers": {
+            "attempts": 392,
+            "token_ledgers": 392,
+            "valid_engine_windows": 32
+        },
+        "graph_cells": 32,
+        "graph_calls": 392,
+        "comparisons": {
+            "ar_format/extract": {
+                "pairs": 48,
+                "left_anchored": 45,
+                "right_anchored": 36,
+                "lost_any_anchor": 12,
+                "gained_any_anchor": 3,
+                "identical_anchor_sets": 3,
+                "shared_anchors": 69,
+                "left_anchors": 232,
+                "right_anchors": 180,
+                "equal_osl": 0,
+                "window_speed_ratios": [
+                    1.288782,
+                    1.285088,
+                    1.287202
+                ]
+            },
+            "ngram_format/extract": {
+                "pairs": 48,
+                "left_anchored": 45,
+                "right_anchored": 36,
+                "lost_any_anchor": 12,
+                "gained_any_anchor": 3,
+                "identical_anchor_sets": 6,
+                "shared_anchors": 66,
+                "left_anchors": 230,
+                "right_anchors": 151,
+                "equal_osl": 0,
+                "window_speed_ratios": [
+                    1.367776,
+                    1.244366,
+                    1.144182
+                ]
+            },
+            "spec_object/extract": {
+                "pairs": 48,
+                "left_anchored": 45,
+                "right_anchored": 45,
+                "lost_any_anchor": 0,
+                "gained_any_anchor": 0,
+                "identical_anchor_sets": 22,
+                "shared_anchors": 153,
+                "left_anchors": 232,
+                "right_anchors": 230,
+                "equal_osl": 18,
+                "window_speed_ratios": [
+                    1.686883,
+                    1.68074,
+                    1.87408
+                ]
+            },
+            "spec_object_compact/extract": {
+                "pairs": 48,
+                "left_anchored": 36,
+                "right_anchored": 36,
+                "lost_any_anchor": 4,
+                "gained_any_anchor": 4,
+                "identical_anchor_sets": 28,
+                "shared_anchors": 116,
+                "left_anchors": 180,
+                "right_anchors": 151,
+                "equal_osl": 26,
+                "window_speed_ratios": [
+                    1.790278,
+                    1.62748,
+                    1.665853
+                ]
+            },
+            "ar_format/repair": {
+                "pairs": 48,
+                "left_anchored": 30,
+                "right_anchored": 29,
+                "lost_any_anchor": 4,
+                "gained_any_anchor": 3,
+                "identical_anchor_sets": 30,
+                "shared_anchors": 54,
+                "left_anchors": 84,
+                "right_anchors": 78,
+                "equal_osl": 6,
+                "window_speed_ratios": [
+                    0.880236,
+                    1.059917,
+                    0.879047
+                ]
+            },
+            "ngram_format/repair": {
+                "pairs": 48,
+                "left_anchored": 27,
+                "right_anchored": 27,
+                "lost_any_anchor": 2,
+                "gained_any_anchor": 2,
+                "identical_anchor_sets": 28,
+                "shared_anchors": 38,
+                "left_anchors": 69,
+                "right_anchors": 76,
+                "equal_osl": 13,
+                "window_speed_ratios": [
+                    0.95833,
+                    0.912165,
+                    1.028001
+                ]
+            },
+            "spec_object/repair": {
+                "pairs": 48,
+                "left_anchored": 30,
+                "right_anchored": 27,
+                "lost_any_anchor": 3,
+                "gained_any_anchor": 0,
+                "identical_anchor_sets": 37,
+                "shared_anchors": 60,
+                "left_anchors": 84,
+                "right_anchors": 69,
+                "equal_osl": 25,
+                "window_speed_ratios": [
+                    1.462546,
+                    1.463287,
+                    1.278348
+                ]
+            },
+            "spec_object_compact/repair": {
+                "pairs": 48,
+                "left_anchored": 29,
+                "right_anchored": 27,
+                "lost_any_anchor": 4,
+                "gained_any_anchor": 2,
+                "identical_anchor_sets": 36,
+                "shared_anchors": 59,
+                "left_anchors": 78,
+                "right_anchors": 76,
+                "equal_osl": 22,
+                "window_speed_ratios": [
+                    1.592303,
+                    1.259305,
+                    1.494964
+                ]
+            }
+        },
+        "actual_token_work": {
+            "ar/object/extract": {
+                "isl": 49803,
+                "osl": 25734,
+                "visible": 20985
+            },
+            "ar/object/repair": {
+                "isl": 55371,
+                "osl": 13245,
+                "visible": 8493
+            },
+            "ar/object_compact/extract": {
+                "isl": 49803,
+                "osl": 20484,
+                "visible": 15732
+            },
+            "ar/object_compact/repair": {
+                "isl": 55371,
+                "osl": 12816,
+                "visible": 8064
+            },
+            "ngram/object/extract": {
+                "isl": 49803,
+                "osl": 27926,
+                "visible": 23177
+            },
+            "ngram/object/repair": {
+                "isl": 55371,
+                "osl": 12238,
+                "visible": 7486
+            },
+            "ngram/object_compact/extract": {
+                "isl": 49803,
+                "osl": 19719,
+                "visible": 14967
+            },
+            "ngram/object_compact/repair": {
+                "isl": 55371,
+                "osl": 13085,
+                "visible": 8336
+            }
+        },
+        "counterpart_outputs": {
+            "object/extract": {
+                "exact_output_token_matches": 11,
+                "ar_ledgers": 48
+            },
+            "object/repair": {
+                "exact_output_token_matches": 18,
+                "ar_ledgers": 48
+            },
+            "object_compact/extract": {
+                "exact_output_token_matches": 18,
+                "ar_ledgers": 48
+            },
+            "object_compact/repair": {
+                "exact_output_token_matches": 18,
+                "ar_ledgers": 48
+            }
+        },
+        "supervisor_exit": "0"
+    }
+}

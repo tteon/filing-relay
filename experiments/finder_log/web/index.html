@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filing Relay · 검증 워크벤치</title>
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">↳</span><span>Filing Relay<small>검증 워크벤치</small></span></a>
+  <div class="sidebar-label">예시 질문</div>
+  <div id="cases" class="case-list"></div>
+  <div class="pattern-control">
+    <label for="pattern">통신 패턴</label>
+    <select id="pattern"><option value="ontology">온톨로지 작업 라우팅</option><option value="star">고정 스타</option></select>
+  </div>
+  <div class="sidebar-foot"><span class="dot"></span> Relate · 디렉터리 모드</div>
+  <a class="source" href="/observability">실행 타임라인</a>
+</aside>
+<main class="shell">
+  <header class="page-head">
+    <div><div class="eyebrow" id="origin">Filing Relay</div><h1 id="title">답변 검증</h1><p id="description"></p></div>
+    <div class="state" id="state" role="status" aria-live="polite">준비 중</div>
+  </header>
+  <ol id="stages" class="stages" aria-label="답변 검증 진행 상태">
+    <li>작업 분기</li><li>초안 검증</li><li>사용자 검토</li><li>근거 재조회</li><li>답변</li>
+  </ol>
+  <div id="alert" role="alert" hidden></div>
+  <section id="output" class="workspace" aria-label="검증 작업 화면"></section>
+  <div id="session-footer" class="session-footer"></div>
+</main>
+</body>
+</html>

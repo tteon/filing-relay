@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filing Relay · 실행 타임라인</title>
+<link rel="stylesheet" href="/observability.css">
+<script defer src="/observability.js"></script>
+</head>
+<body>
+<main>
+  <header><div><a href="/">← Filing Relay</a><h1>실행 타임라인</h1><p>OpenTelemetry가 수집한 모델, Relate, 검증 구간입니다.</p></div><button id="refresh">새로고침</button></header>
+  <div class="controls"><label for="run">실행</label><select id="run"></select><a id="replay" hidden>검토 실행 열기</a></div>
+  <div id="message" role="status"></div>
+  <section id="traces" aria-label="요청별 타임라인"></section>
+</main>
+</body>
+</html>

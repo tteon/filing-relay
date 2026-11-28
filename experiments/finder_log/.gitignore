@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.zip
+*.parquet
+!demo-store/relate-store/nodes/*.parquet
+!demo-store/relate-store/relationships/*.parquet
+/demo-output*/
+/finder-example*/
+/binding-run*/
+/shared-run*/
+/finance-demo*/
+/finance-run*/
+/communication-demo*/
+/communication-run*/
+/web-demo-store/

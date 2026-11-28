@@ -1,0 +1,29 @@
+@prefix f: <urn:filing-relay:finance:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:MetricShape a sh:NodeShape ; sh:targetClass f:Metric ;
+  sh:property [ sh:path f:xbrlConcept ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:xbrlMember ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:rowLabel ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:definition ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+f:ProfileShape a sh:NodeShape ; sh:targetNode f:Operations ; sh:class f:SourceProfile ;
+  sh:property [ sh:path f:xbrlAxis ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:title ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:periodLabel ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:unitLabel ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:sectionLabel ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:unit ; sh:class f:Unit ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:scope ; sh:class f:Scope ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:modality ; sh:class f:Modality ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+f:UnitShape a sh:NodeShape ; sh:targetClass f:Unit ;
+  sh:property [ sh:path f:xbrlMeasure ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:xbrlScale ; sh:datatype xsd:integer ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+f:RequestShape a sh:NodeShape ; sh:targetNode f:request ; sh:class f:ExtractionRequest ;
+  sh:property [ sh:path f:issuer ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:sourceHash ; sh:datatype xsd:string ; sh:pattern "^[a-f0-9]{64}$" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:metric ; sh:class f:Metric ; sh:minCount 1 ] ;
+  sh:property [ sh:path f:fiscalYear ; sh:datatype xsd:integer ; sh:minInclusive 1900 ; sh:maxInclusive 2100 ; sh:minCount 1 ; sh:maxCount 1 ] .

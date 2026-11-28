@@ -1,0 +1,63 @@
+[
+  {
+    "id": "jci-mixed", "company": "Johnson Controls", "concept": "InventoryTurnover", "label": "FY2023 재고회전율", "requested": "jci-comparative",
+    "inputs": [
+      {"fact": "jciComparativeCost23", "scope": "jci-comparative", "filing": "jci24", "unit": "USD million", "period": "2023.09.30"},
+      {"fact": "opening", "scope": "jci-reported", "filing": "jci23", "unit": "USD million", "period": "2022.09.30"},
+      {"fact": "newBalance", "scope": "jci-comparative", "filing": "jci24", "unit": "USD million", "period": "2023.09.30"}
+    ],
+    "citations": ["jci23", "jci24"], "conforms": false
+  },
+  {
+    "id": "jci-current", "company": "Johnson Controls", "concept": "InventoryTurnover", "label": "FY2024 재고회전율", "requested": "jci-comparative",
+    "inputs": [
+      {"fact": "cost24", "scope": "jci-comparative", "filing": "jci24", "unit": "USD million", "period": "2024.09.30"},
+      {"fact": "newBalance", "scope": "jci-comparative", "filing": "jci24", "unit": "USD million", "period": "2023.09.30"},
+      {"fact": "close24", "scope": "jci-comparative", "filing": "jci24", "unit": "USD million", "period": "2024.09.30"}
+    ],
+    "citations": ["jci24"], "conforms": true
+  },
+  {
+    "id": "jci-as-reported", "company": "Johnson Controls", "concept": "InventoryTurnover", "label": "FY2023 당시 범위 재고회전율", "requested": "jci-reported",
+    "inputs": [
+      {"fact": "cost23", "scope": "jci-reported", "filing": "jci23", "unit": "USD million", "period": "2023.09.30"},
+      {"fact": "keptOpening", "scope": "jci-reported", "filing": "jci23", "unit": "USD million", "period": "2022.09.30"},
+      {"fact": "oldBalance", "scope": "jci-reported", "filing": "jci23", "unit": "USD million", "period": "2023.09.30"}
+    ],
+    "citations": [], "conforms": true
+  },
+  {
+    "id": "nike-linked", "company": "NIKE", "concept": "InventoryTurnover", "label": "FY2023 재고회전율", "requested": "nike-consolidated",
+    "inputs": [
+      {"fact": "nikeCost23", "scope": "nike-consolidated", "filing": "nike24", "unit": "USD million", "period": "2023.05.31"},
+      {"fact": "nikeOpening", "scope": "nike-consolidated", "filing": "nike23", "unit": "USD million", "period": "2022.05.31"},
+      {"fact": "nikeClosing23", "scope": "nike-consolidated", "filing": "nike24", "unit": "USD million", "period": "2023.05.31"}
+    ],
+    "citations": ["nike24"], "conforms": true
+  },
+  {
+    "id": "nike-current", "company": "NIKE", "concept": "InventoryTurnover", "label": "FY2024 재고회전율", "requested": "nike-consolidated",
+    "inputs": [
+      {"fact": "nikeCost24", "scope": "nike-consolidated", "filing": "nike24", "unit": "USD million", "period": "2024.05.31"},
+      {"fact": "nikeClosing23", "scope": "nike-consolidated", "filing": "nike24", "unit": "USD million", "period": "2023.05.31"},
+      {"fact": "nikeClose24", "scope": "nike-consolidated", "filing": "nike24", "unit": "USD million", "period": "2024.05.31"}
+    ],
+    "citations": ["nike24"], "conforms": true
+  },
+  {
+    "id": "nike-margin", "company": "NIKE", "concept": "GrossMargin", "label": "FY2024 매출총이익률", "requested": "nike-consolidated",
+    "inputs": [
+      {"fact": "nikeSales24", "scope": "nike-consolidated", "filing": "nike24", "unit": "USD million", "period": "2024.05.31"},
+      {"fact": "nikeCost24", "scope": "nike-consolidated", "filing": "nike24", "unit": "USD million", "period": "2024.05.31"}
+    ],
+    "citations": [], "conforms": true
+  },
+  {
+    "id": "jci-margin-mixed", "company": "Johnson Controls", "concept": "GrossMargin", "label": "FY2023 매출총이익률", "requested": "jci-comparative",
+    "inputs": [
+      {"fact": "jciSales23", "scope": "jci-reported", "filing": "jci23", "unit": "USD million", "period": "2023.09.30"},
+      {"fact": "jciComparativeCost23", "scope": "jci-comparative", "filing": "jci24", "unit": "USD million", "period": "2023.09.30"}
+    ],
+    "citations": ["jci23", "jci24"], "conforms": false
+  }
+]

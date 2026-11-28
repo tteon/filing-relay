@@ -1,0 +1,13 @@
+@prefix f: <urn:filing-relay:finance:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:ValueShape a sh:NodeShape ; sh:targetClass f:FinancialValue ;
+  sh:property [ sh:path f:issuer ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:metric ; sh:class f:Metric ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:fiscalYear ; sh:datatype xsd:integer ; sh:minInclusive 1900 ; sh:maxInclusive 2100 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:unit ; sh:class f:Unit ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:scope ; sh:class f:Scope ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:modality ; sh:class f:Modality ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:amount ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:sourceHash ; sh:datatype xsd:string ; sh:pattern "^[a-f0-9]{64}$" ; sh:minCount 1 ; sh:maxCount 1 ] .
