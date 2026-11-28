@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="777.6pt" height="248.4pt" viewBox="0 0 777.6 248.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T21:27:53.644313</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 248.4
+L 777.6 248.4
+L 777.6 0
+L 0 0
+z
+" style="fill: #f4f8fa"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 30.48192 194.023687
+L 239.5008 194.023687
+Q 246.96576 194.023687 246.96576 186.804563
+L 246.96576 90.068288
+Q 246.96576 82.849163 239.5008 82.849163
+L 30.48192 82.849163
+Q 23.01696 82.849163 23.01696 90.068288
+L 23.01696 186.804563
+Q 23.01696 194.023687 30.48192 194.023687
+z
+" clip-path="url(#padeaf20293)" style="fill: #ffffff; stroke: #9cbbc7; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 284.29056 194.023687
+L 493.30944 194.023687
+Q 500.7744 194.023687 500.7744 186.804563
+L 500.7744 90.068288
+Q 500.7744 82.849163 493.30944 82.849163
+L 284.29056 82.849163
+Q 276.8256 82.849163 276.8256 90.068288
+L 276.8256 186.804563
+Q 276.8256 194.023687 284.29056 194.023687
+z
+" clip-path="url(#padeaf20293)" style="fill: #ffffff; stroke: #9cbbc7; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 538.0992 194.023687
+L 747.11808 194.023687
+Q 754.58304 194.023687 754.58304 186.804563
+L 754.58304 90.068288
+Q 754.58304 82.849163 747.11808 82.849163
+L 538.0992 82.849163
+Q 530.63424 82.849163 530.63424 90.068288
+L 530.63424 186.804563
+Q 530.63424 194.023687 538.0992 194.023687
+z
+" clip-path="url(#padeaf20293)" style="fill: #ffffff; stroke: #9cbbc7; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 26px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132d3d" x="27.495936" y="35.202938" transform="rotate(-0 27.495936 35.202938)">Filing Relay</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #406072" x="28.242432" y="57.582225" transform="rotate(-0 28.242432 57.582225)">One reference ID connects each decision to its source</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #22506a" x="41.67936" y="120.388612" transform="rotate(-0 41.67936 120.388612)">Plan</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; fill: #132d3d" transform="translate(41.67936 156.0444)">Relate assigns specialist roles</text>
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; fill: #132d3d" transform="translate(41.67936 171.6444)">and permits specific handoffs.</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #126e67" x="295.488" y="120.388612" transform="rotate(-0 295.488 120.388612)">Verify</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; fill: #132d3d" transform="translate(295.488 155.727525)">Legal resolves the proceeding ID.</text>
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; fill: #132d3d" transform="translate(295.488 171.6444)">Financials retrieves its $4M accrual.</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #22506a" x="549.29664" y="120.388612" transform="rotate(-0 549.29664 120.388612)">Reopen</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; fill: #132d3d" transform="translate(549.29664 156.0444)">The audit follows the actual path</text>
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; fill: #132d3d" transform="translate(549.29664 171.6444)">and cites Note 9 Contingencies.</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 251.203619 136.270688
+Q 261.894431 136.270688 270.684584 136.270688
+" style="fill: none; stroke: #126e67; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 266.684584 134.270688
+L 270.684584 136.270688
+L 266.684584 138.270688
+" style="fill: none; stroke: #126e67; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 505.012259 136.270688
+Q 515.703071 136.270688 524.493224 136.270688
+" style="fill: none; stroke: #126e67; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 520.493224 134.270688
+L 524.493224 136.270688
+L 520.493224 138.270688
+" style="fill: none; stroke: #126e67; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #406072" x="28.242432" y="227.953575" transform="rotate(-0 28.242432 227.953575)">Synthetic web demo. The run and its citations are persisted in Relate.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="padeaf20293">
+   <rect x="15.552" y="9.936" width="746.496" height="231.012"/>
+  </clipPath>
+ </defs>
+</svg>

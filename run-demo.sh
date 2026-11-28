@@ -9,10 +9,16 @@ if [ ! -x "$ENV_DIR/bin/python" ]; then
 fi
 "$ENV_DIR/bin/python" -m pip install -q -r requirements.txt
 
-if [ "${1:-}" = "--web" ]; then
-    shift
-    exec "$ENV_DIR/bin/python" web_demo.py "$@"
-fi
+case "${1:-}" in
+    --web)
+        shift
+        exec "$ENV_DIR/bin/python" web_demo.py "$@"
+        ;;
+    --audit)
+        shift
+        exec "$ENV_DIR/bin/python" web_audit.py "$@"
+        ;;
+esac
 if [ "$#" -eq 0 ]; then
     set -- --out "$(mktemp -d)/demo-output"
 fi

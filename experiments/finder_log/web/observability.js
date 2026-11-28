@@ -30,17 +30,17 @@ function describe(span) {
   if (span.name.startsWith("gen_ai.")) {
     const tokens = ["input", "output"].map(kind => {
       const value = a["gen_ai.usage." + kind + "_tokens"];
-      return value === undefined ? "" : `${kind === "input" ? "입력" : "출력"} ${value}토큰`;
+      return value === undefined ? "" : `${kind === "input" ? "Input" : "Output"} ${value} tokens`;
     }).filter(Boolean);
     return [a["gen_ai.request.model"], ...tokens, a["error.type"]].filter(Boolean).join(" · ");
   }
   if (a["filing.validation.conforms"] !== undefined) {
-    const result = `${a["filing.validation.candidates"]}개 검증 · ${a["filing.validation.conforms"] ? "적합" : "위반 발견"}`;
-    return a["filing.shape.sha256"] ? result + " · 규칙 " + a["filing.shape.sha256"].slice(0, 12) : result;
+    const result = `${a["filing.validation.candidates"]} checked · ${a["filing.validation.conforms"] ? "Pass" : "Violation found"}`;
+    return a["filing.shape.sha256"] ? result + " · Shape " + a["filing.shape.sha256"].slice(0, 12) : result;
   }
   if (a["filing.ontology.release_id"]) {
-    return [a["filing.review.status"], "온톨로지 " + a["filing.ontology.release_id"].slice(0, 12),
-      "라우팅 " + a["filing.routing.policy_id"].slice(0, 12)].join(" · ");
+    return [a["filing.review.status"], "Ontology " + a["filing.ontology.release_id"].slice(0, 12),
+      "Routing " + a["filing.routing.policy_id"].slice(0, 12)].join(" · ");
   }
   return a["filing.lookup.status"] ?? a["filing.review.status"] ?? a["error.type"] ?? "";
 }
@@ -91,7 +91,7 @@ async function load() {
   const prior = run.value || query.get("run");
   try {
     const response = await fetch("/api/observability");
-    if (!response.ok) throw new Error("타임라인을 읽지 못했습니다.");
+    if (!response.ok) throw new Error("Could not load the timeline.");
     const data = await response.json();
     const traces = new Map();
     for (const raw of data.spans) {
@@ -114,8 +114,8 @@ async function load() {
       return option;
     }));
     if (groups.has(prior)) run.value = prior;
-    message.textContent = data.enabled ? (groups.size ? "" : "아직 수집된 실행이 없습니다. 검토 워크벤치에서 실행을 시작하세요.")
-      : "타임라인 수집을 켜려면 서버를 --trace-file 옵션으로 실행하세요.";
+    message.textContent = data.enabled ? (groups.size ? "" : "No spans yet. Run a case in the workbench.")
+      : "Start the server with --trace-file to collect spans.";
     render();
   } catch (error) {
     message.textContent = error.message;

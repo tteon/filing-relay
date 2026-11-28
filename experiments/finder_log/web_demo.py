@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+from time import time_ns
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -35,16 +36,16 @@ SEC24 = "https://www.sec.gov/Archives/edgar/data/833444/000083344424000064/jci-2
 SEC23 = "https://www.sec.gov/Archives/edgar/data/833444/000083344423000048/jci-20230930.htm"
 CASES = {
     "scope": {
-        "title": "보고 범위 오해",
-        "description": "같은 회계연도의 재고가 공시마다 다릅니다.",
-        "question": "Johnson Controls의 FY2023과 FY2024 재고회전율을 같은 보고 범위로 계산해 주세요.",
-        "origin": "SEC 실측 응답 재생",
+        "title": "Reporting scope mismatch",
+        "description": "The filings report inventory on different comparative bases.",
+        "question": "Compare Johnson Controls inventory turnover for FY2023 and FY2024 on the same reporting basis.",
+        "origin": "Recorded response · SEC evidence",
     },
     "route": {
-        "title": "허용 경로 위반",
-        "description": "검증된 사실도 승인된 경로로만 전달됩니다.",
-        "question": "환경 복구 소송의 진행 상태와 위험, 인식한 충당금은 무엇인가요?",
-        "origin": "통제된 오류 주입",
+        "title": "Unauthorized handoff",
+        "description": "The routing policy restricts which agents can share a fact.",
+        "question": "What are the status, risk, and recorded accrual for the environmental remediation proceeding?",
+        "origin": "Controlled error · synthetic evidence",
     },
 }
 
@@ -169,13 +170,13 @@ def prepare_review(registry, scenario, pattern, ident, question, years, emit, *,
     proof = invoke("resolve_evidence", tools.resolve_evidence,
                    {"fact_id": candidate["fact_id"], **selectors}, candidate_calls)["evidence"]
     if scenario == "route":
-        text = "Risk가 Financials에 충당금 사실을 직접 전달하려 했습니다."
+        text = "Risk attempted to send the accrual directly to Financials."
     elif 2023 in years:
         archived = json.loads((HERE / "evidence/finder-full-cross-filing-20261126.json").read_text())
         prior = archived["cases"]["d9c259ef--prior_filing--routed"]["criteria"]["2023"]["observed"]
-        text = f"FY2023 재고회전율은 {prior['turns']}회입니다."
+        text = f"FY2023 inventory turnover was {prior['turns']} times."
     else:
-        text = "FY2024를 계산할 후보로 FY2023 비교 공시의 기말 재고를 찾았습니다."
+        text = "The candidate uses FY2023 closing inventory from the comparative filing."
     draft = {"draft": text, "candidate": candidate | {"evidence": proof}, "candidate_calls": candidate_calls}
     emit("draft", draft)
     required = CURRENT if scenario == "scope" else EVENT
@@ -187,15 +188,15 @@ def prepare_review(registry, scenario, pattern, ident, question, years, emit, *,
             pass
         else:
             raise ValueError("unapproved handoff was accepted")
-        decision = "Risk → Financials는 이 세션에서 승인된 전달 경로가 아닙니다."
-        gate = {"name": "전달 권한 검사", "status": "blocked", "detail": "Risk → Financials 차단",
+        decision = "The routing policy blocks Risk → Financials in this run."
+        gate = {"name": "Handoff authorization", "status": "blocked", "detail": "Risk → Financials blocked",
                 "sender": "Risk", "receiver": "Financials"}
     elif not before["conforms"]:
-        decision = "FY2022 기초 재고는 다른 보고 범위의 값입니다."
-        gate = {"name": "보고 범위 검증", "status": "held", "detail": "이전 보고 범위의 값 제외"}
+        decision = "The FY2022 opening inventory candidate comes from a different reporting scope."
+        gate = {"name": "Reporting scope check", "status": "held", "detail": "Excluded the as-reported amount"}
     else:
-        decision = "FY2024 계산 후보의 보고 범위가 질문의 기준과 일치합니다."
-        gate = {"name": "보고 범위 검증", "status": "passed", "detail": "후보 적합"}
+        decision = "The FY2024 calculation candidate matches the requested reporting scope."
+        gate = {"name": "Reporting scope check", "status": "passed", "detail": "Candidate passed"}
     emit("validation", {"decision": decision, "before": before, "gate": gate})
     review = CASES[scenario] | draft | {
         "question": question, "scenario": scenario, "decision": decision, "gate": gate,
@@ -214,21 +215,21 @@ def finish_review(registry, record, prepared, emit):
     if review["scenario"] == "route":
         verified = outcomes["charge"]["fact"]
         batch = [(verified["fact_id"], verified["subject"], EVENT, verified["value"])]
-        answer = (f"복구 소송은 진행 중입니다. 추가 비용 위험이 공시됐고, "
-                  f"해당 사건에 {verified['value']}백만 달러를 충당금으로 인식했습니다.")
+        answer = ("The remediation proceeding is pending, and the filing discloses a risk of additional costs. "
+                  f"It records a ${verified['value']} million accrual for this proceeding.")
         calculation = ""
     else:
         batch, answers, calculation = [], [], ""
         for year in record["years"]:
             cost_id, opening_id, closing_id = (f"cost{year % 100}", f"inv{(year - 1) % 100}", f"inv{year % 100}")
             if any(outcomes[step]["status"] != "verified" for step in (cost_id, opening_id, closing_id)):
-                answers.append(f"FY{year}은 같은 범위의 기초 재고를 찾을 수 없어 보류했습니다.")
+                answers.append(f"FY{year} is held because the opening inventory is unavailable on the same reporting basis.")
                 continue
             operands = [outcomes[step]["fact"] for step in (cost_id, opening_id, closing_id)]
             batch.extend((item["fact_id"], item["scope"], CURRENT, item["value"]) for item in operands)
             cost, opening, closing = [Decimal(item["value"]) for item in operands]
             turns = (cost * 2 / (opening + closing)).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
-            answers.append(f"FY{year}는 {turns}회입니다.")
+            answers.append(f"FY{year} inventory turnover was {turns} times.")
             calculation = f"{cost:,} ÷ (({opening:,} + {closing:,}) / 2) = {turns}"
         answer = " ".join(answers)
     after = check_facts(list(dict.fromkeys(batch)), review["shapes"])
@@ -317,7 +318,8 @@ def read_run(store, ident):
 def save_review(registry, ident, review):
     saved = registry.conn.execute(
         "MATCH (q:OntologyRequest {id:$id}) CREATE (q)-[:HAS_DEMO_REVIEW]->"
-        "(:WebDemoReview {payload:$payload}) RETURN q.id AS id", {"id": ident, "payload": dumps(review)},
+        "(:WebDemoReview {payload:$payload, completed_unix_ns:$completed}) RETURN q.id AS id",
+        {"id": ident, "payload": dumps(review), "completed": time_ns()},
     ).fetchone()
     if saved is None:
         raise ValueError("missing execution for review")
@@ -373,12 +375,12 @@ def start_review(store, scenario, pattern, question, years, emit):
 def explain_review(review):
     report = review["checks"]["before"]
     if review["gate"]["status"] == "blocked":
-        return ("SHACL은 후보의 사건 식별자가 일치함을 확인했습니다. "
-                "별도로 통신 정책이 Risk → Financials 전달을 차단했습니다.")
+        return ("SHACL confirmed the candidate's proceeding ID. "
+                "The routing policy blocked the separate Risk → Financials handoff.")
     if report["conforms"]:
-        return "SHACL에서 후보 사실의 보고 범위와 질문의 비교 기준이 일치했습니다."
-    return ("SHACL context 제약에서 FY2023 공시 당시 범위와 FY2024 공시 비교 범위가 다르다고 판정했습니다. "
-            "후보의 SEC 행은 근거 그래프에서 확인할 수 있습니다.")
+        return "The candidate's reporting scope matches the requested basis."
+    return ("SHACL detected a mismatch between the FY2023 as-reported scope and the FY2024 comparative scope. "
+            "The evidence graph links to the candidate's SEC row.")
 
 
 def resolve_review(store, ident, action, message, emit):
@@ -391,7 +393,7 @@ def resolve_review(store, ident, action, message, emit):
         if state == "pending":
             review, plan = record["review"], record["plan"]
             reply = explain_review(review) if action == "explain" else ""
-            answer = "사용자 요청으로 답변을 보류했습니다. 검증 기록과 후보 근거는 실행에 남겼습니다." if action == "hold" else ""
+            answer = "The reviewer held the answer. The run retains the validation receipt and candidate evidence." if action == "hold" else ""
             if action == "repair":
                 prepared = prepare_execution(registry, plan["snapshot"], record["request"], plan["pattern"])
                 if dumps(prepared[4]) != dumps(plan) or prepared[2]["revision"] != record["revision"]:
@@ -452,22 +454,22 @@ def serve(store, port, trace_file=None):
             elif path == "/api/observability":
                 self.json(200, {"spans": recent_spans(trace_file), "enabled": trace_file is not None})
             elif match := re.fullmatch(r"/api/run/([0-9a-f]{32})", path):
-                result = read_run(store, match[1]) if store.is_dir() else None
-                self.json(200, result) if result else self.json(404, {"detail": "실행을 찾을 수 없습니다."})
+                result = read_run(store, match[1]) if store.exists() else None
+                self.json(200, result) if result else self.json(404, {"detail": "Run not found."})
             elif path == "/favicon.ico":
                 self.reply(204, b"")
             else:
-                self.json(404, {"detail": "페이지를 찾을 수 없습니다."})
+                self.json(404, {"detail": "Page not found."})
 
         def do_POST(self):
             review = re.fullmatch(r"/api/review/([0-9a-f]{32})", self.path)
             if self.path not in {"/api/run", "/api/run/stream", "/api/chat"} and review is None:
-                self.json(404, {"detail": "페이지를 찾을 수 없습니다."})
+                self.json(404, {"detail": "Page not found."})
                 return
             if self.headers.get("Origin") != f"http://{self.headers.get('Host')}" or self.headers.get("Host") not in {
                 f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"
             }:
-                self.json(403, {"detail": "로컬 화면에서 실행해 주세요."})
+                self.json(403, {"detail": "Open the local workbench to run a review."})
                 return
             try:
                 size = int(self.headers.get("Content-Length", "0"))
@@ -488,13 +490,13 @@ def serve(store, port, trace_file=None):
                       or data["pattern"] not in ("ontology", "star")):
                     raise ValueError
             except (ValueError, UnicodeDecodeError, TypeError):
-                self.json(400, {"detail": "입력과 실행 옵션을 확인해 주세요."})
+                self.json(400, {"detail": "Check the message and routing pattern."})
                 return
             if self.path == "/api/chat":
                 question = data["question"].strip()
                 scenario, years = question_route(question)
                 if scenario is None:
-                    self.json(422, {"detail": "이 데모는 Johnson Controls의 FY2023·FY2024 재고회전율과 환경 복구 소송을 지원합니다."})
+                    self.json(422, {"detail": "Ask about Johnson Controls FY2023 or FY2024 inventory turnover, or the environmental remediation proceeding."})
                     return
                 self.stream_run("review.prepare",
                                 lambda emit: start_review(store, scenario, data["pattern"], question, years, emit))
@@ -503,12 +505,12 @@ def serve(store, port, trace_file=None):
                 message = data["message"].strip()
                 action = chat_action(message)
                 if action is None:
-                    self.json(422, {"detail": "검토 중에는 ‘왜 어긋났나요’, ‘근거로 다시 검증’, ‘여기서 보류’를 입력할 수 있습니다."})
+                    self.json(422, {"detail": "Choose Explain, Recheck, or Hold during review."})
                     return
                 ident = review[1]
                 prior = read_run(store, ident) if store.is_dir() else None
                 if not prior or prior["review_status"] == "complete":
-                    self.json(404, {"detail": "검토 실행을 찾을 수 없습니다."})
+                    self.json(404, {"detail": "Review run not found."})
                     return
                 self.stream_run("review.resolve", lambda emit: resolve_review(store, ident, action, message, emit),
                                 {"filing.run_id": ident, "filing.review.action": action})
@@ -524,7 +526,7 @@ def serve(store, port, trace_file=None):
                     self.json(200, result)
             except Exception as exc:
                 self.log_error("correction failed: %s", exc)
-                self.json(500, {"detail": "검증 실행에 실패했습니다. 서버 로그를 확인해 주세요."})
+                self.json(500, {"detail": "The review failed. Check the server log."})
 
         def stream_run(self, name, operation, attributes=None):
             self.headers_for(200, "application/x-ndjson; charset=utf-8")
@@ -548,7 +550,7 @@ def serve(store, port, trace_file=None):
                 emit(event, result)
             except Exception as exc:
                 self.log_error("correction failed: %s", exc)
-                emit("error", {"detail": "검증 실행에 실패했습니다. 서버 로그를 확인해 주세요."})
+                emit("error", {"detail": "The review failed. Check the server log."})
 
         @staticmethod
         def tag_review(trace, result):
