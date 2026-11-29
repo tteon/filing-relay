@@ -1,0 +1,154 @@
+{
+  "scope": "Development results. Denominators describe requests, not unique unseen questions.",
+  "pipeline": {
+    "cases": 15,
+    "issuers": 8,
+    "models": {
+      "gemma-r3": {
+        "canonical-kg": {
+          "requests": 90,
+          "delivered": 26,
+          "strict": 13,
+          "two_scope_strict": 0,
+          "two_scope_total": 30
+        },
+        "scoped-kg": {
+          "requests": 90,
+          "delivered": 70,
+          "strict": 21,
+          "two_scope_strict": 16,
+          "two_scope_total": 30
+        },
+        "text-hybrid": {
+          "requests": 90,
+          "delivered": 90,
+          "strict": 27,
+          "two_scope_strict": 20,
+          "two_scope_total": 30
+        }
+      },
+      "qwen-r3": {
+        "canonical-kg": {
+          "requests": 90,
+          "delivered": 26,
+          "strict": 26,
+          "two_scope_strict": 0,
+          "two_scope_total": 30
+        },
+        "scoped-kg": {
+          "requests": 90,
+          "delivered": 72,
+          "strict": 39,
+          "two_scope_strict": 16,
+          "two_scope_total": 30
+        },
+        "text-hybrid": {
+          "requests": 90,
+          "delivered": 90,
+          "strict": 46,
+          "two_scope_strict": 17,
+          "two_scope_total": 30
+        }
+      }
+    }
+  },
+  "scope_selection": {
+    "excluded_requests": 90,
+    "retained_requests": 1170,
+    "sec_source": "https://www.sec.gov/Archives/edgar/data/200406/000020040624000013/jnj-20231231.htm",
+    "input_cap_tokens": 640,
+    "candidates_per_request": 6,
+    "requested_scope_supplied": true,
+    "arms": {
+      "prefix-packed": {
+        "n": 234,
+        "evidence_complete": 66,
+        "exact": 61,
+        "difference": 11,
+        "difference_n": 78,
+        "input_tokens": 126766
+      },
+      "selected-packed": {
+        "n": 234,
+        "evidence_complete": 234,
+        "exact": 232,
+        "difference": 76,
+        "difference_n": 78,
+        "input_tokens": 99322
+      }
+    }
+  },
+  "attention": {
+    "development_cases": 4,
+    "models": {
+      "Gemma-4-26B-A4B-NVFP4": {
+        "grouped": {
+          "pairs": 16,
+          "both_scopes_exact": 8,
+          "head_observations": 192,
+          "heads_favor_requested_scope": 127
+        },
+        "fact-local": {
+          "pairs": 16,
+          "both_scopes_exact": 16,
+          "head_observations": 192,
+          "heads_favor_requested_scope": 126
+        }
+      },
+      "Ministral-3-14B": {
+        "grouped": {
+          "pairs": 16,
+          "both_scopes_exact": 9,
+          "head_observations": 192,
+          "heads_favor_requested_scope": 117
+        },
+        "fact-local": {
+          "pairs": 16,
+          "both_scopes_exact": 13,
+          "head_observations": 192,
+          "heads_favor_requested_scope": 118
+        }
+      },
+      "Qwen3-14B": {
+        "grouped": {
+          "pairs": 16,
+          "both_scopes_exact": 8,
+          "head_observations": 192,
+          "heads_favor_requested_scope": 98
+        },
+        "fact-local": {
+          "pairs": 16,
+          "both_scopes_exact": 8,
+          "head_observations": 192,
+          "heads_favor_requested_scope": 95
+        }
+      }
+    }
+  },
+  "ontology_transfer": {
+    "unseen_filings": 3,
+    "unseen_issuers": 3,
+    "dev_refs": 5,
+    "competency_queries": 6,
+    "typing": {
+      "authored": {
+        "f1": 0.8292682926829268,
+        "matched_pairs": 17,
+        "reference_pairs": 20,
+        "competency_hits": 5
+      },
+      "induced": {
+        "f1": 0.5365853658536586,
+        "matched_pairs": 11,
+        "reference_pairs": 20,
+        "competency_hits": 2
+      }
+    }
+  },
+  "source_aggregate_sha256": {
+    "finder-scope-formal-20261129-erratum.json": "e77189d40fffda7a30815f48650d3ee801691ac6e1980ce5ffaa1e9e1a0298ab",
+    "finder-theme-pipeline-20261129.json": "a30a5760e16e193a6e24c53739c5f6f6e53e8de8221a312e82c74c3f0da37657",
+    "finder-mia-scope-dev-20261128.json": "c2df4f7908c461766375a4209b1b22f6ed6c8a8e179f5da6275c9495421b0476",
+    "finder-ontology-transfer-audit-20261126.json": "1dc5a08eaa8e738070780e4d4159c5c99348013df3bc4e5cb000704e22608d3b"
+  }
+}

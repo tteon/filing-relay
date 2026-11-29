@@ -83,6 +83,8 @@ RETURN event.binding AS proceeding_id, amount.value AS amount,
 
 ## Measurements
 
+The [engineering retrospective](docs/engineering-retrospective.md) records the submitted workflow, measured effects, and findings that guide further evaluation.
+
 ![FinDER edge visits and scheduled role-round slots in separate experiments](assets/finder_benchmarks.png)
 
 - In the native Relate benchmark over 5,703 FinDER questions, clustering same-question requests reduced reference-edge visits from 18,363 to 6,121 per pass. All 615,924 paired reads matched. [Traversal results](experiments/finder_log/evidence/finder-relate-traversal-20261125.json)
