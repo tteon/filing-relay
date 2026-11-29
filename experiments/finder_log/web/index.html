@@ -3,32 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Filing Relay · Evidence workbench</title>
+<title>Filing Relay · SEC Verification Chat Workbench</title>
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/app.js"></script>
 </head>
 <body>
 <aside class="sidebar">
-  <a class="brand" href="/"><span class="mark" aria-hidden="true">↳</span><span>Filing Relay<small>Evidence workbench</small></span></a>
-  <div class="sidebar-label">Example questions</div>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">↳</span><span>Filing Relay<small>Relate Verification Chat</small></span></a>
+  <div class="sidebar-label">SEC Scenarios</div>
   <div id="cases" class="case-list"></div>
   <div class="pattern-control">
-    <label for="pattern">Routing pattern</label>
-    <select id="pattern"><option value="ontology">Ontology-guided routing</option><option value="star">Fixed star</option></select>
+    <label for="pattern">Routing Policy</label>
+    <select id="pattern">
+      <option value="ontology">Relate Ontology Routing</option>
+      <option value="star">Fixed Star (Baseline)</option>
+    </select>
   </div>
-  <div class="sidebar-foot"><span class="dot"></span> Relate · directory mode</div>
-  <a class="source" href="/observability">Execution timeline</a>
+  <div class="sidebar-foot"><span class="dot"></span> Relate · Embedded Directory</div>
+  <a class="source sidebar-link" href="/observability">Execution Timeline →</a>
 </aside>
 <main class="shell">
   <header class="page-head">
-    <div><div class="eyebrow" id="origin">Filing Relay</div><h1 id="title">Answer review</h1><p id="description"></p></div>
-    <div class="state" id="state" role="status" aria-live="polite">Starting</div>
+    <div>
+      <div class="eyebrow" id="origin">Filing Relay · Built on Relate by Neo4j</div>
+      <h1 id="title">SEC Filing Verification Chat</h1>
+      <p id="description">Ask a cross-domain SEC filing question. Relate validates scope rules (SHACL) and handoff policies (MAY_SEND) before answering.</p>
+    </div>
+    <div class="state" id="state" role="status" aria-live="polite">Ready</div>
   </header>
-  <ol id="stages" class="stages" aria-label="Answer review progress">
-    <li>Assign tasks</li><li>Check draft</li><li>Review</li><li>Recheck evidence</li><li>Answer</li>
+  <ol id="stages" class="stages" aria-label="Verification pipeline stages">
+    <li>Task Plan</li><li>Draft Check</li><li>Analyst Gate</li><li>Relate Recheck</li><li>Verified Answer</li>
   </ol>
   <div id="alert" role="alert" hidden></div>
-  <section id="output" class="workspace" aria-label="Evidence review workspace"></section>
+  <section id="output" class="workspace" aria-label="Chat-first verification workspace"></section>
   <div id="session-footer" class="session-footer"></div>
 </main>
 </body>

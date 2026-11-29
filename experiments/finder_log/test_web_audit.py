@@ -58,3 +58,28 @@ class WebAuditTest(unittest.TestCase):
                 )
                 with self.assertRaisesRegex(ValueError, "without MAY_SEND"):
                     report(conn, ident)
+
+    def test_live_custom_shacl_rule_persists_digest(self):
+        with TemporaryDirectory() as folder:
+            store = Path(folder) / "web-store"
+            _, first = start_review(store, "scope", "ontology", CASES["scope"]["question"], [2023, 2024], discard_event)
+            ident = first["session"]["request_id"]
+            default_sha = first["shapes_sha256"]
+            strict_turtle = (
+                first["shapes"]
+                + "f:PositiveAmountShape a sh:NodeShape ; sh:targetClass f:Candidate ; "
+                + "sh:property [ sh:path f:amount ; sh:minExclusive 0 ] .\n"
+            )
+            _, repaired = resolve_review(store, ident, "repair", "Recheck", discard_event, custom_shapes=strict_turtle)
+            self.assertTrue(repaired["custom_shacl_applied"])
+            self.assertNotEqual(repaired["shapes_sha256"], default_sha)
+            self.assertIn("FY2023 is held", repaired["answer"])
+            self.assertIn("8.16 times", repaired["answer"])
+            self.assertEqual(read_run(store, ident)["shapes_sha256"], repaired["shapes_sha256"])
+
+            # Invalid Turtle must fail without corrupting checkpoint
+            _, second = start_review(store, "scope", "ontology", CASES["scope"]["question"], [2023, 2024], discard_event)
+            with self.assertRaises(Exception):
+                resolve_review(store, second["session"]["request_id"], "repair", "Recheck", discard_event,
+                               custom_shapes="not valid turtle :::")
+            self.assertEqual(read_run(store, second["session"]["request_id"])["review_status"], "pending")

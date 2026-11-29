@@ -127,11 +127,15 @@ def question_route(question):
 
 def chat_action(message):
     text = " ".join(message.casefold().split()).strip(" .!?")
-    if text in {"근거로 다시 검증", "다시 검증", "재검증", "정정", "repair", "recheck"}:
+    if text in {
+        "근거로 다시 검증", "다시 검증", "재검증", "정정",
+        "repair", "recheck", "recheck with relate",
+        "apply shacl rule & recheck", "apply shacl rule and recheck", "apply shacl",
+    }:
         return "repair"
-    if text in {"여기서 보류", "보류", "중단", "hold", "stop"}:
+    if text in {"여기서 보류", "보류", "중단", "hold", "stop", "hold answer"}:
         return "hold"
-    if text in {"왜 어긋났나요", "왜", "왜 위반", "근거 설명", "why", "explain"}:
+    if text in {"왜 어긋났나요", "왜", "왜 위반", "근거 설명", "why", "explain", "why did this fail"}:
         return "explain"
     return None
 
@@ -445,7 +449,7 @@ def explain_review(review):
             "The evidence graph links to the candidate's SEC row.")
 
 
-def resolve_review(store, ident, action, message, emit):
+def resolve_review(store, ident, action, message, emit, custom_shapes=None):
     registry = Registry(store)
     try:
         checkpoint = read_checkpoint(registry.conn, ident)
@@ -454,6 +458,13 @@ def resolve_review(store, ident, action, message, emit):
         record, state, _, turns = checkpoint
         if state == "pending":
             review, plan = record["review"], record["plan"]
+            if custom_shapes is not None and custom_shapes.strip():
+                if len(custom_shapes) > 12000:
+                    raise ValueError("custom SHACL shapes exceed size limit")
+                Graph().parse(data=custom_shapes, format="turtle")
+                review["shapes"] = custom_shapes.strip() + "\n"
+                review["shapes_sha256"] = sha(review["shapes"].encode())
+                review["custom_shacl_applied"] = True
             reply = explain_review(review) if action == "explain" else ""
             answer = "The reviewer held the answer. The run retains the validation receipt and candidate evidence." if action == "hold" else ""
             if action == "repair":
@@ -539,7 +550,7 @@ def serve(store, port, trace_file=None, live=None):
                 return
             try:
                 size = int(self.headers.get("Content-Length", "0"))
-                if not 0 < size <= 4096:
+                if not 0 < size <= 16384:
                     raise ValueError
                 data = json.loads(self.rfile.read(size))
                 if not isinstance(data, dict):
@@ -549,9 +560,13 @@ def serve(store, port, trace_file=None, live=None):
                             or not isinstance(data["question"], str) or not 0 < len(data["question"].strip()) <= 480):
                         raise ValueError
                 elif review:
-                    if (set(data) != {"message"} or not isinstance(data["message"], str)
+                    if (not {"message"} <= set(data) <= {"message", "shapes"}
+                            or not isinstance(data["message"], str)
                             or not 0 < len(data["message"].strip()) <= 160):
                         raise ValueError
+                    if "shapes" in data and data["shapes"] is not None:
+                        if not isinstance(data["shapes"], str) or len(data["shapes"]) > 12000:
+                            raise ValueError
                 elif (set(data) != {"case", "pattern"} or data["case"] not in CASES
                       or data["pattern"] not in ("ontology", "star")):
                     raise ValueError
@@ -583,8 +598,18 @@ def serve(store, port, trace_file=None, live=None):
                 if not prior or prior["review_status"] == "complete":
                     self.json(404, {"detail": "Review run not found."})
                     return
-                self.stream_run("review.resolve", lambda emit: resolve_review(store, ident, action, message, emit),
-                                {"filing.run_id": ident, "filing.review.action": action})
+                custom_shapes = data.get("shapes")
+                if custom_shapes is not None and custom_shapes.strip():
+                    try:
+                        Graph().parse(data=custom_shapes, format="turtle")
+                    except Exception:
+                        self.json(400, {"detail": "Invalid SHACL Turtle syntax."})
+                        return
+                self.stream_run(
+                    "review.resolve",
+                    lambda emit: resolve_review(store, ident, action, message, emit, custom_shapes=custom_shapes),
+                    {"filing.run_id": ident, "filing.review.action": action},
+                )
                 return
             if self.path == "/api/run/stream":
                 self.stream_run("review.replay",
